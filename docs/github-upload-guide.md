@@ -1,13 +1,19 @@
 # Project organization and daily GitHub uploads
 
-The complete integrated project stays in this folder. Upload one existing file per day using
-the numbered checklist. Keep each file at its current relative path on GitHub. Day numbers are
-upload sessions, not claims about when the existing code was written.
+The original 176-file upload rollout finished on 30 December 2026. The completed
+[checklist](daily-upload-checklist.md) was published on 31 December in commit `fe1e522`.
+As checked on 1 January 2027, its [GitHub Actions run](https://github.com/DIV-VYAS26/BizBazaar/actions/runs/52987772736)
+completed successfully. CI verifies the configured checks; deployment and real merchant
+validation remain pending.
 
-On 17 November 2026, the requested first batch is the entire `docs/` folder. Subsequent uploads
-can resume the one-file schedule, skipping documentation already published. The target repository
+Continue with reviewed improvements or new source files. Keep each file at its current relative
+path on GitHub and use one-file commits when the change is self-contained. The checklist records
+initial uploads, not when the code was developed. If there is no useful change ready, report that
+there is nothing new to push rather than create an empty commit.
+
+On 17 November 2026, the first requested batch was the entire `docs/` folder. The target repository
 is `https://github.com/DIV-VYAS26/BizBazaar.git`; the local commit email is
-`divvyas26@gmail.com`. Its pre-existing README is preserved in this documentation batch.
+`divvyas26@gmail.com`. Its pre-existing README was preserved in that documentation batch.
 
 ## Folder map
 
@@ -32,7 +38,7 @@ is `https://github.com/DIV-VYAS26/BizBazaar.git`; the local commit email is
 These paths are already referenced by imports, npm workspaces, Python packaging, Docker builds
 and tests. No application files were relocated for the upload schedule.
 
-## Before the first upload
+## Initial repository setup (historical reference)
 
 This project has a dedicated Git repository connected to the target repository. The enclosing
 home-directory repository must not be used to stage this project. For a new, uninitialized copy
@@ -53,14 +59,14 @@ license or gitignore, then connect its actual URL with
 do not initialize a replacement history or force-push. Setup commands are for future reference
 and should not be repeated against an already configured checkout.
 
-## First upload
+## First upload (historical reference)
 
 The first checklist entry is `.gitignore`, which excludes local environment files, installed
 dependencies, build outputs, test artifacts, secrets and backups. Only the two named environment
 templates are allowed through the environment-file ignore rule.
 
-The requested documentation batch precedes that checklist entry. Upload `.gitignore` on the next
-single-file day; its local exclusions already apply while selecting today's documentation files.
+The requested documentation batch preceded that checklist entry. `.gitignore` has already been
+published; the following shows the original single-file upload procedure.
 
 ```bash
 git add -- .gitignore
@@ -76,9 +82,10 @@ one-file upload workflow.
 
 ## Each later upload day
 
-1. Open the checklist and choose the next unchecked file. Check that the Git root is still this
-   project and that `git remote -v` points to the intended repository.
-2. Run `git status --short`. The remaining untracked project files are expected during this rollout.
+1. Review `git status --short` and choose a useful, self-contained change. All original checklist
+   entries are complete. Check that the Git root is still this project and that `git remote -v`
+   points to the intended repository.
+2. Review untracked files individually; their presence does not automatically select them for upload.
    Preserve any unfinished edits before pulling. After the initial commit exists,
    `git stash push --include-untracked -m "local work before daily pull"` can save edits and untracked
    source files; restore them immediately after pulling with `git stash pop`. Ignored local files
@@ -87,6 +94,8 @@ one-file upload workflow.
    stop and resolve them before staging. Do not force-push or discard changes to bypass the error.
 4. Review the selected file in the full local project and run checks appropriate to any edits.
 5. Stage only its exact relative path, inspect the staged filename and diff, commit, then push.
+6. Verify that GitHub main matches the pushed commit and inspect its CI result. Report queued
+   or running checks accurately; an earlier passing run does not verify a later commit.
 
 For example, on the README upload day:
 
@@ -98,31 +107,28 @@ git commit -m "docs: add project overview"
 git push origin main
 ```
 
-The checklist supplies a suggested message for each initial file upload. Review it against the
-actual staged content. Record progress outside the staged commit, or mark the local checklist
-and keep that edit unstaged; uploading a checklist update together with the selected file would
-make it a two-file commit. Before its own upload day, clear completed checkboxes in the staged
-checklist if you want GitHub to receive a reusable blank template.
+The checklist's suggested messages describe initial uploads. For improvements, write a message
+describing the actual staged change. Keep unrelated progress notes outside the selected commit;
+publish them separately when they are the intended documentation change. Preserve the completed
+checkboxes as a record of the finished rollout.
 
 ## Continuing development
 
-Keep building and testing against the complete local source. When an unuploaded file changes,
-its eventual first upload should contain the current reviewed version. When an already uploaded
-file needs an improvement, use that day's single-file commit for the improvement and postpone
-the next checklist entry. Use a message describing the actual change.
+Keep building and testing against the complete source. New files should contain their current
+reviewed versions when first published. Use a single-file commit for a self-contained improvement
+and run checks appropriate to the change.
 
 Some fixes require several files to change together, especially API contracts, migrations and
 dependency updates. Finish and verify those changes locally; publish the related changes together
 if you need GitHub to remain consistent. That requires relaxing the one-file rule for that fix.
 Do not split a necessary coordinated fix while presenting the remote project as runnable.
 
-## What the gradual upload means
+## Publication status and safeguards
 
-- GitHub contains a partial source archive until all required files arrive. README links may lead
-  to files that have not been uploaded yet. A fresh clone cannot be expected to install or run
-  during the rollout.
-- The workflow file is last so automatic verification is introduced after the source and tests.
-  Its first remote run still needs to be checked; local historical results do not prove remote CI.
+- GitHub contains all files from the original checklist. Earlier intermediate commits were partial
+  source archives; use the completed rollout or later commits for setup and verification.
+- The workflow was published after the required source and tests. Its first run and the subsequent
+  checklist-update run passed. Check CI for each later commit separately.
 - Preserve dependency lockfiles, empty Python package initializers, environment templates and
   migration files. They are project files, even when small or generated.
 - Never upload `.env`, real credentials, `node_modules`, `.venv`, `.next`, backups or local test
