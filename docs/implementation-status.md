@@ -50,6 +50,22 @@
 - Deprecation warnings remain (React 18 on Next.js 16, Recharts 2, dev tooling). These do not establish
   a test failure; the dependency audit is limited to npm's reported production advisories.
 
+## GitHub publication and CI verified on 2 January 2027
+
+- The project is published at [DIV-VYAS26/BizBazaar](https://github.com/DIV-VYAS26/BizBazaar)
+  on branch `main`. All 176 original checklist uploads were completed by 30 December 2026;
+  the [completed checklist](daily-upload-checklist.md) was published on 31 December.
+- The [verification workflow](../.github/workflows/backend.yml) runs on pushes and pull requests.
+  Its first run for `02f7031` passed. The latest completed
+  [run for `635dc18`](https://github.com/DIV-VYAS26/BizBazaar/actions/runs/53147977254)
+  also passed, as checked on 2 January 2027.
+- Configured CI checks include Python lint/formatting, generated-contract drift, backend and
+  analytics tests against disposable PostgreSQL, migration drift, frontend TypeScript and unit
+  tests, a frontend build and both live Chromium journeys.
+- These results apply to the cited commits and configured checks. They do not replace the
+  separate historical checks above or establish deployment, teammate approval, real merchant
+  outcomes or performance under production load. Check later commits' CI results separately.
+
 ## Work requiring another deliverable or external access
 
 1. Real merchant-data validation and native-language usability checks remain unperformed. The
@@ -57,9 +73,7 @@
    claim is established by synthetic tests.
 2. Both teammates still need to review the integration contracts. Passing tests does not imply
    their human approval.
-3. No project-specific GitHub repository/remote has been supplied. The workflow is configured and
-   its principal checks have run locally, but no remote workflow or PR has been created.
-4. Deployment is explicitly paused. Hosting credentials, actual TLS/domain setup, SMTP sender
+3. Deployment is explicitly paused. Hosting credentials, actual TLS/domain setup, SMTP sender
    deliverability, external alerting, scheduled off-machine backups and staging/load checks remain
    part of the later launch. Production guards and configuration are implemented, not live evidence.
 
